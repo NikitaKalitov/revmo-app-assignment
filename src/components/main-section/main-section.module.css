@@ -1,0 +1,12 @@
+.main {
+  /* сделать больше для других экранов */
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  flex: 1 0 0;
+  align-self: stretch;
+
+  background: var(--extra-light, #EFF3F9);
+}

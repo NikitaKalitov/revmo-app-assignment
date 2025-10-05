@@ -1,0 +1,26 @@
+.filled {
+  padding: 12px 24px;
+}
+
+.transparent {
+  margin-top: 12px;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.white {
+  color: var(--white);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.alignSelfCenter {
+  align-self: center;
+}

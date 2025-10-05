@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  padding: 12px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 36px;
+  background-color: var(--white);
+  width: min-content;
+}
+
+.violet {
+  background-color: var(--violet-brand);
+}
+
+.black {
+  background-color: var(--black);
+}
+
+.green {
+  background-color: var(--green-brand);
+}

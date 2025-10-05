@@ -1,0 +1,31 @@
+.text {
+  color: var(--white, #fff);
+
+  font-style: normal;
+  font-weight: 400;
+
+  align-self: stretch;
+}
+
+.text14pt {
+  @extend .text;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.text16pt {
+  @extend .text;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text18pt {
+  @extend .text;
+  text-align: center;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.black {
+  color: var(--black, #fff);
+}

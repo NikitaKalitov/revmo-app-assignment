@@ -1,0 +1,64 @@
+.mobileMenu {
+  display: block;
+}
+
+.floatingButton {
+  position: fixed;
+  padding: 12px;
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.largeMenu {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.dialog {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  display: inline-flex;
+  padding: 24px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 18px;
+  border-radius: 24px;
+  background: var(--black, #08050d);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.input:checked ~ .modal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.text:hover {
+  background: var(
+    --Gradient-4,
+    linear-gradient(312deg, #bdfff4 -0.21%, #d93497 100.23%)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
