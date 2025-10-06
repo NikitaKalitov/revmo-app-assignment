@@ -20,35 +20,57 @@ export const ButtonsSection = ({ buttons }: Props) => {
     <>
       <RoundButton
         variant="black"
-        className={cl.fullWidth}
+        className={clsx(cl.fullWidth, cl.animated)}
         disabled={!buttons.ios.enabled}
       >
         <div className={clsx(cl.wrapper, cl.filled)}>
-          <Apple size={"24"} color="var(--white)" variant="Bold" />
-          <Text14pt variant="white" className={cl.alignSelfCenter}>
+          <Apple
+            size={"24"}
+            color="var(--white)"
+            variant="Bold"
+            className={cl.noHoverIcon}
+          />
+          <Text14pt variant="white" className={cl.text}>
             {buttons.ios.label}
           </Text14pt>
+          <ImportCurve
+            size={"24"}
+            color="var(--white)"
+            variant="Linear"
+            className={cl.onHoverIcon}
+          />
         </div>
       </RoundButton>
       <RoundButton
         variant="black"
-        className={cl.fullWidth}
-        disabled={!buttons.ios.enabled}
+        className={clsx(cl.fullWidth, cl.animated)}
+        disabled={!buttons.android.enabled}
       >
         <div className={clsx(cl.wrapper, cl.filled)}>
-          <Google size={"24"} color="var(--white)" variant="Bold" />
-          <Text14pt variant="white" className={cl.alignSelfCenter}>
+          <Google
+            size={"24"}
+            color="var(--white)"
+            variant="Bold"
+            className={cl.noHoverIcon}
+          />
+          <Text14pt variant="white" className={cl.text}>
             {buttons.android.label}
           </Text14pt>
+          <ImportCurve
+            size={"24"}
+            color="var(--white)"
+            variant="Linear"
+            className={cl.onHoverIcon}
+          />
         </div>
       </RoundButton>
       <RoundButton
         variant={"transparent"}
         className={clsx(cl.fullWidth, cl.transparent)}
-        disabled={!buttons.ios.enabled}
+        disabled={!buttons.apk.enabled}
       >
         <div className={clsx(cl.wrapper)}>
-          <Text14pt variant="black" className={cl.alignSelfCenter}>
+          <Text14pt variant="black" className={cl.text}>
             {buttons.apk.label}
           </Text14pt>
           <ImportCurve size={"24"} color="var(--black)" variant="Linear" />

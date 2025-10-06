@@ -1,0 +1,18 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.text {
+  flex: 1 0 0;
+}
+
+.center {
+  align-self: center;
+}
+
+.img {
+  border-radius: 50%;
+}

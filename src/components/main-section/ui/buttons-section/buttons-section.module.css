@@ -1,3 +1,9 @@
+:root {
+  --gap: 6px;
+  --icon-box: 24px;
+  --hover-shift: -6px;
+}
+
 .filled {
   padding: 12px 24px;
 }
@@ -6,21 +12,163 @@
   margin-top: 12px;
 }
 
-.wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
+.fullWidth {
+  width: 100%;
+  max-width: 300px;
 }
 
 .white {
   color: var(--white);
 }
 
-.fullWidth {
-  width: 100%;
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  gap: 0;
 }
 
-.alignSelfCenter {
+.text {
   align-self: center;
+  white-space: nowrap;
+  transform: translateX(0);
+}
+
+.transparent .text {
+  margin-right: 6px;
+}
+
+.noHoverIcon,
+.onHoverIcon {
+  display: inline-grid;
+  place-items: center;
+  height: var(--icon-box);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.noHoverIcon > svg,
+.onHoverIcon > svg,
+.noHoverIcon svg,
+.onHoverIcon svg {
+  width: var(--icon-box);
+  height: var(--icon-box);
+}
+
+.noHoverIcon {
+  width: var(--icon-box);
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.onHoverIcon {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+.animated:hover .noHoverIcon {
+  animation: iconLeftCollapse 0.25s ease forwards;
+}
+
+.animated:hover .onHoverIcon {
+  animation: iconRightExpand 0.25s ease forwards;
+}
+
+.animated:hover .text {
+  animation: textShiftLeft 0.25s ease forwards;
+}
+
+.animated:not(:hover) .noHoverIcon {
+  animation: iconLeftExpand 0.25s ease forwards;
+}
+
+.animated:not(:hover) .onHoverIcon {
+  animation: iconRightCollapse 0.25s ease forwards;
+}
+
+.animated:not(:hover) .text {
+  animation: textShiftBack 0.25s ease forwards;
+}
+
+@keyframes iconLeftCollapse {
+  from {
+    width: var(--icon-box);
+    margin-right: 6px;
+    opacity: 1;
+  }
+  to {
+    width: 0;
+    margin-right: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes iconLeftExpand {
+  from {
+    width: 0;
+    margin-right: 0;
+    opacity: 0;
+  }
+  to {
+    width: var(--icon-box);
+    margin-right: 6px;
+    opacity: 1;
+  }
+}
+
+@keyframes iconRightExpand {
+  from {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+  to {
+    width: var(--icon-box);
+    margin-left: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes iconRightCollapse {
+  from {
+    width: var(--icon-box);
+    margin-left: 6px;
+    opacity: 1;
+  }
+  to {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes textShiftLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--hover-shift));
+  }
+}
+
+@keyframes textShiftBack {
+  from {
+    transform: translateX(var(--hover-shift));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated:hover .noHoverIcon,
+  .animated:hover .onHoverIcon,
+  .animated:hover .text,
+  .animated:not(:hover) .noHoverIcon,
+  .animated:not(:hover) .onHoverIcon,
+  .animated:not(:hover) .text {
+    animation: none !important;
+  }
 }

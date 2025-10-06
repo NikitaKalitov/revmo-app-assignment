@@ -1,15 +1,14 @@
 import React from "react";
 import { getNavigationData } from "@/api/api";
-import { LogoButton } from "../logo-button/logo-button";
-import { DownloadCornerButton } from "../download-corner-button/download-corner-button";
-import { LargeMenu, MobileMenu } from "./ui";
+import { DownloadCornerButton, LargeMenu, MobileMenu } from "./ui";
+import { Logo } from "@/shared/ui";
 
 export const Header = async () => {
   const res = await getNavigationData();
   return (
     <>
       <DownloadCornerButton />
-      <LogoButton />
+      {/* <Logo /> */}
       <header>
         <MobileMenu menu={res.menu} />
         <LargeMenu />

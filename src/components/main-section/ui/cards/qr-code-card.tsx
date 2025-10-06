@@ -12,7 +12,7 @@ interface Props extends React.HTMLAttributes<HTMLDivElement> {
 
 export const QRCodeCard = ({ data, className }: Props) => {
   return (
-    <div className={clsx(cl.card, cl.smallerGap, className)}>
+    <div className={clsx(cl.card, cl.smallerGap, cl.qrCode, className)}>
       <RoundIcon variant="green">
         <ScanBarcode size="24" color="var(--white)" />
       </RoundIcon>

@@ -1,0 +1,22 @@
+.section {
+  display: flex;
+  padding: 0 36px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex: 1 0 0;
+  align-self: stretch;
+  position: relative;
+
+}
+
+.shadow {
+  position: absolute;
+  width: 100%;
+
+  g {
+    filter: blur(90px);
+    opacity: 0.6;
+  }
+}

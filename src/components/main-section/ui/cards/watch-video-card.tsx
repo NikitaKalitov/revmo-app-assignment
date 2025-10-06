@@ -10,21 +10,13 @@ interface Props extends React.HTMLAttributes<HTMLDivElement> {
   data: ButtonInfo;
 }
 
-const twoPerLine = (text: string) =>
-  text
-    .trim()
-    .split(/\s+/)
-    .reduce((acc, w, i) => acc + w + (i % 2 === 1 ? "\n" : " "), "");
-
 export const WatchVideoCard = ({ data, className }: Props) => {
   return (
     <div className={clsx(cl.card, cl.smallerGap, className)}>
       <RoundIcon variant="violet">
         <VideoSquare size="24" color="var(--white)" />
       </RoundIcon>
-      <Text18pt variant={"black"} className={cl.twoPerLine}>
-        {twoPerLine(data.label ?? "")}
-      </Text18pt>
+      <Text18pt variant={"black"}>{data.label}</Text18pt>
     </div>
   );
 };

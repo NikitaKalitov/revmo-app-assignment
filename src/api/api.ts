@@ -6,7 +6,7 @@ import {
 
 const API_BASE_URL = "https://revmo-api.netlify.app";
 
-const REVALIDATE = 300;
+const REVALIDATE = 3000;
 
 export async function getMainData(): Promise<MainApiResponse> {
   try {

@@ -1,0 +1,125 @@
+:root {
+  --gap: 12px;
+  --gutter: 24px;
+  --card-width: 320px;
+  --sb-body-color: var(--blue-brand);
+  --sb-bg-color: var(--extra-light);
+}
+
+.viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  width: 100%;
+
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  overscroll-behavior-inline: contain;
+
+  scrollbar-gutter: stable both-edges;
+
+  scrollbar-width: auto;
+  scrollbar-color: #bbb transparent;
+}
+.viewport::-webkit-scrollbar {
+  height: 10px;
+}
+.viewport::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 999px;
+}
+.viewport::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-width);
+  align-items: end;
+  gap: var(--gap);
+
+  width: max-content;
+  margin-inline: auto;
+  padding: 0 var(--gutter) 48px;
+
+  list-style: none;
+  margin-block: 0;
+}
+
+.item {
+  scroll-snap-align: start;
+}
+
+.card {
+  width: var(--card-width);
+  display: flex;
+  padding: 24px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 18px;
+
+  border-radius: 36px;
+  background: var(--extra-light, #eff3f9);
+  scroll-snap-align: start;
+  height: min-content;
+}
+
+.content {
+  display: flex;
+  padding: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  align-self: stretch;
+
+  border-radius: 18px;
+  background: var(--white, #fff);
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+}
+
+.bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 24px;
+  height: 4px;
+  background: var(--sb-bg-color);
+  border-radius: 999px;
+  z-index: 0;
+
+  pointer-events: none;
+  display: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+
+  width: 40px;
+  background: var(--sb-body-color);
+  border-radius: 999px;
+  will-change: transform, width;
+
+  pointer-events: none;
+}
+
+.bar.barVisible {
+  display: block;
+}
+
+.hideNativeScrollbar {
+  scrollbar-width: none;
+}
+
+.hideNativeScrollbar::-webkit-scrollbar {
+  display: none;
+}

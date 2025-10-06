@@ -1,0 +1,28 @@
+.section {
+  display: flex;
+  padding: 12px 0 0;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+
+  background: var(--white-light, #fff);
+}
+
+.scrollView {
+  display: grid;
+  grid-auto-flow: column;         /* колонки подряд */
+  grid-auto-columns: max-content; /* ширина по содержимому, не сжимать */
+  gap: 12px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+
+  scroll-snap-type: x proximity;
+  padding: 8px 12px;
+  scroll-padding-inline: 12px;
+
+  margin: 0;
+  list-style: none;
+}

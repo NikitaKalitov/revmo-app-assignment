@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Lato } from "next/font/google";
 
 import { Header } from "@/components/header/header";
-import { NavBar } from "@/components/nav-bar/nav-bar";
 import { Footer } from "@/components/footer/footer";
 
 import "./globals.css";
@@ -25,7 +24,6 @@ export default async function RootLayout({
     <html lang="en" className={lato.className}>
       <body>
         <Header />
-        <NavBar />
         {children}
         <Footer />
       </body>
