@@ -64,3 +64,23 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.logo {
+  display: none;
+}
+
+.downloadButton {
+  display: none;
+}
+
+@media screen and (min-width: 744px) {
+  .logo {
+    display: flex;
+    width: min-content;
+  }
+
+  .downloadButton {
+    display: flex;
+    width: min-content;
+  }
+}

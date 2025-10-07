@@ -10,3 +10,9 @@
 
   background: var(--extra-light, #EFF3F9);
 }
+
+@media screen and (min-width: 744px) {
+  .main {
+    padding: 36px;
+  }
+}

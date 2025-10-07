@@ -2,10 +2,11 @@ import clsx from "clsx";
 import Link from "next/link";
 import { Menu } from "iconsax-reactjs";
 import React, { HTMLAttributes } from "react";
-import { RoundIcon, Text14pt } from "@/shared/ui";
+import { Logo, RoundIcon, Text14pt } from "@/shared/ui";
 import { MenuItem } from "@/types/data-types";
+import { DownloadCornerButton } from "../download-corner-button/download-corner-button";
 
-import cl from "./styles.module.css";
+import cl from "./menu-styles.module.css";
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
   menu: MenuItem[];
@@ -39,6 +40,8 @@ export const MobileMenu = ({ menu }: Props) => {
           })}
         </div>
       </div>
+      <Logo className={cl.logo} />
+      <DownloadCornerButton className={cl.downloadButton} />
     </div>
   );
 };
